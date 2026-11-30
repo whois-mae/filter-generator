@@ -1,0 +1,24 @@
+CREER L'EXECUTABLE (a faire une seule fois, sur un PC Windows)
+===============================================================
+1. Installe Python : https://www.python.org/downloads/
+   (coche "Add python.exe to PATH")
+2. Mets photo.py et build_exe.bat dans le meme dossier.
+3. Double-clique sur build_exe.bat
+4. Recupere dist\PhotoEffets.exe  -> c'est ce fichier que tu partages.
+
+Les gens qui le telechargent n'ont RIEN a installer : un double-clic suffit.
+
+Notes
+-----
+- Le .exe fait environ 60-100 Mo (Python + OpenCV sont inclus), c'est normal.
+- Au premier lancement, Windows peut afficher "SmartScreen" / "Windows a protege
+  votre PC" : c'est normal pour un exe non signe -> "Informations complementaires"
+  puis "Executer quand meme".
+- Certains antivirus signalent a tort les exe faits avec PyInstaller.
+  Distribue-le plutot dans un .zip ou via GitHub Releases.
+
+ALTERNATIVE SANS PYTHON : GITHUB ACTIONS
+========================================
+Mets ce dossier (avec .github/workflows/build.yml) dans un depot GitHub,
+puis onglet Actions > "Build PhotoEffets.exe" > Run workflow.
+L'exe est genere dans le cloud et telechargeable dans "Artifacts".

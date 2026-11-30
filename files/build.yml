@@ -1,0 +1,21 @@
+name: Build PhotoEffets.exe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller opencv-python pillow numpy
+      - run: pyinstaller --noconfirm --clean --onefile --windowed --name PhotoEffets --collect-data cv2 photo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotoEffets-exe
+          path: dist/PhotoEffets.exe
